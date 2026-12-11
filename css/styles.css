@@ -1,0 +1,264 @@
+:root{
+    --blanco: #ffffff;
+    --oscuro: #212121;
+    --primario: #ffc107;
+    --secundario: #0097A7;
+    --gris: #757575;
+    --grisClaro: #dfe9f3;
+}
+
+/*globales*/
+
+html {
+    font-size: 62.5%;
+    box-sizing: border-box; /*hack para box moddel*/
+    scroll-snap-type: y mandatory; /*modifica el scroll */
+}
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+body {
+    font-size: 16px; /* 1rem = 10px */
+    font-family: "Krub", sans-serif;
+    background-image: linear-gradient(to top, var(--grisClaro) 0%, var(--blanco) 100%); /*aplica un degradado a la pagina de abajo hacia arriba empezando por gris y terminando en blanco*/
+}
+.contenedor {
+    max-width: 120rem;
+    margin: 0 auto;
+}
+
+/*botone*/
+
+.botton{
+    color:  var(--blanco); /*le agrego color al texto del boton*/
+    background-color: var(--secundario); /*le agrego color al boton */
+    padding: 1rem 3rem; /*incremento el espacio que ocupara el botton*/
+    margin-top: 2rem; /* le doy un margen de .2 px en la parte superior para separar del texto superior*/
+    font-size: 2rem; /*incremento el tamaño de la letra*/
+    text-decoration: none; /*le quito la linea que resalta las letras en la parte inferior*/
+    font-weight: bold; /*le cambio el tipo de letra a bold para que resalte mas*/
+    border-radius: .5rem; /*agrego esquinas redondeadas*/
+    text-transform: uppercase; /*convertir en mayusculas*/
+    width: 90%; /* incremento el tamaño del boton horizontalmente en un 90% para celulares */
+    text-align: center; /*el texto interno del boton lo centro*/
+    border: none;
+}
+@media (min-width: 768px) {
+    .botton{
+        width: auto;
+    }
+}
+
+.botton:hover {
+    cursor: pointer; /*agrega el simbolo de selector cuando pasamos el cursor por el boton*/
+}
+
+/*sombra*/
+
+.sombra { /*agrega sombra al contenedor*/
+    box-shadow: 2px 4px 13px -1px rgba(0,0,0,0.71);
+    -webkit-box-shadow: 2px 4px 13px -1px rgba(0,0,0,0.71);
+    -moz-box-shadow: 2px 4px 13px -1px rgba(0,0,0,0.71);
+    background-color: var(--blanco);
+    padding: 2rem;
+    margin-top: 2rem;
+    border-radius: 1rem;
+}
+
+/*tipografia*/
+
+h1{
+    font-size: 3.8rem;
+}
+h2{
+    font-size: 2.8rem;
+}
+h3{
+    font-size: 1.8rem;
+}
+h1,h2,h3{
+    text-align: center;
+}
+
+
+/*titulos*/
+
+.titulo span {
+    font-size: 2.2rem;   
+}
+
+/*utilidades*/
+.nav-gb {
+    background-color: var(--secundario);
+}
+
+.W-100 {
+    width: 100%;
+    
+}
+
+@media (min-width: 768px) {
+     .W-100 {
+        width: auto;
+     }
+}
+
+.alinear-derecha {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 3rem;
+}
+
+/*navegacion*/
+.navegacion-principal{
+    display: flex;
+    flex-direction: column;
+    
+}
+@media (min-width: 768px) {
+    .navegacion-principal{
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+.navegacion-principal a {
+    display: block;
+    text-align: center;
+    color:var(--blanco) ;
+    text-decoration: none;
+    padding: 1rem;
+    font-size: 2rem;
+    font-weight: 700;
+}
+.navegacion-principal a:hover {
+    background-color: var(--primario);
+    color: var(--oscuro);
+}
+ 
+/*hero*/
+.hero {
+    background-image: url(../img/hero.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 450px;
+    position: relative; 
+}
+.contenido-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    background-color: rgb(0 0 0 / 70%);
+    width: 100%;
+    height: 100%;
+}
+.contenido-hero h2,.contenido-hero p {
+    color: var(--blanco);
+}
+
+.ubicacion{
+    display: flex;
+    align-items: flex-end;
+}
+
+/*scroll snap*/
+.servicios, .navegacion-principal, .formulario {
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+}
+
+/*servicios*/
+@media (min-width: 768px) {
+     .servicios {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /*distribuye las columnas uniformemente en tres partes*/
+        column-gap: 1rem; /*agrega separacion a las columnas*/
+     }
+}
+
+.servicio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.servicio h3 {
+    color: var(--secundario);
+    font-weight: normal;
+}
+
+.servicio p {
+    line-height: 2; /*modifica el interlineado del parrafo*/
+    text-align: center;
+}
+.iconos {
+    height: 15rem;
+    width: 15rem;
+    background-color: var(--primario);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.formulario {
+    background-color: var(--gris);
+    width: min( 60rem, 100% ); /*utiliza el espacio mas pequeño si 600px o toda la pantalla util para configurar movil o pc*/
+    margin: 0 auto;
+    padding: 2rem;
+    border-radius: 1rem;
+}
+
+.formulario fieldset {
+    border: none;
+}
+
+.formulario legend {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    color: var(--primario);
+}
+
+@media (min-width: 768px) {
+     .contenedor-campos {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /*creo 2 columnas iguales con grid*/
+        grid-template-rows: auto auto 20rem; /*me crea 3 filas con grid*/
+        column-gap: 1rem;
+     }
+}
+
+.campo:nth-child(3), .campo:nth-child(4) { /*de todos los elementos CAMPO seleciono el tercero*/
+    grid-column: 1 / 3; /*extiendo esa fila desde la columna 1 hasta la 2*/
+}
+
+.campo {
+    margin-bottom: 1rem;
+}
+
+.campo label {
+    color: var(--blanco);
+    font-weight: bold;
+    display: block;
+    margin-bottom: .5rem;
+}
+
+.input-text {
+    width: 100%; /*que tome todo el espacio disponible*/
+   border: none;
+   padding: 1.5rem;
+   border-radius: .5rem;
+}
+.campo textarea {
+    height: 20rem;
+}
+.footer {
+    text-align: center;
+}
+
+
+
